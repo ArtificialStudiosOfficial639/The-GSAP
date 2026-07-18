@@ -1,0 +1,186 @@
+/* ==========================================
+   DESIGN SYSTEM CONFIGURATION
+   ========================================== */
+:root {
+  --bg-main: #08080a;
+  --bg-card: #121214;
+  --bg-sandbox: #18181b;
+  --text-main: #ffffff;
+  --text-muted: #a1a1aa;
+  --accent-cyan: #00f0ff;
+  --accent-glow: linear-gradient(45deg, #ff007f, #7f00ff, #00f0ff);
+  --border-radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  padding: 50px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 60px;
+  max-width: 700px;
+}
+
+header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 15px;
+  background: var(--accent-glow);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* Layout Grid */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1280px;
+}
+
+/* ==========================================
+   MAXIMIZED CONTENT CARD ARCHITECTURE
+   ========================================== */
+.property-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 480px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Dynamic Border Glow Effect */
+.property-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--border-radius);
+  padding: 1.5px; 
+  background: var(--accent-glow);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.property-card:hover::before {
+  opacity: 1;
+}
+
+/* Expanded Property Meta Content */
+.card-info h3 {
+  font-size: 1.4rem;
+  color: var(--accent-cyan);
+  margin-bottom: 12px;
+  font-family: monospace;
+  letter-spacing: -0.5px;
+}
+
+.card-info .description {
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.card-info .deep-dive {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  padding-left: 10px;
+  border-left: 2px solid #27272a;
+}
+
+/* Code Block Display */
+.code-snippet {
+  background-color: #0d0d0f;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  color: #e4e4e7;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  white-space: pre-wrap;
+}
+
+/* Animation Sandbox Canvas */
+.animation-sandbox {
+  width: 100%;
+  height: 120px;
+  background: var(--bg-sandbox);
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Standard Interactive Target Node */
+.box-target {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #ff007f, #7f00ff);
+  border-radius: 8px;
+}
+
+/* Custom Array Multi-node Target Container for Stagger Layout */
+.stagger-container {
+  display: flex;
+  gap: 10px;
+}
+.stagger-container .box-target {
+  width: 24px;
+  height: 24px;
+}
+
+/* Static Bottom Floating Indicator */
+.trigger-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
